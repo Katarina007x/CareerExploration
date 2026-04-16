@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>职业方向探索系统 - 紫色系现代化设计</title>
+    
+    <!-- CSS样式表 -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Font Awesome图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- 字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 预加载样式，防止页面闪烁 */
+        body {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        body.loaded {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div id="career-explorer" class="app-container">
+        <!-- 顶部标题和副标题 -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1>
+                    <i class="fas fa-compass"></i>
+                    职业方向探索系统
+                </h1>
+                <p class="subtitle">通过7个步骤，发现最适合你的职业方向</p>
+            </div>
+            <div class="save-status" id="saveStatus">
+                <i class="fas fa-save"></i>
+                自动保存已启用
+            </div>
+        </header>
+
+        <!-- 进度指示器 -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress" id="progressBar"></div>
+            </div>
+            <div class="progress-steps">
+                <div class="progress-step active" data-step="0">1</div>
+                <div class="progress-step" data-step="1">2</div>
+                <div class="progress-step" data-step="2">3</div>
+                <div class="progress-step" data-step="3">4</div>
+                <div class="progress-step" data-step="4">5</div>
+                <div class="progress-step" data-step="5">6</div>
+                <div class="progress-step" data-step="6">7</div>
+            </div>
+        </div>
+
+        <!-- 步骤容器 - 7步版本 -->
+        <main class="step-container">
+            <!-- 步骤1: 欢迎页 -->
+            <section id="welcome-step" class="step active" data-step="0">
+                <div class="info-card welcome-card">
+                    <h2><i class="fas fa-door-open"></i> 欢迎来到职业方向探索</h2>
+                    <div class="welcome-content">
+                        <div class="welcome-text">
+                            <p>亲爱的同学，欢迎使用职业方向探索系统！</p>
+                            <p>本系统通过7个步骤的快速引导，帮助你：</p>
+                            <ul>
+                                <li><i class="fas fa-check-circle"></i> 澄清职业硬约束</li>
+                                <li><i class="fas fa-check-circle"></i> 发现个人优势领域</li>
+                                <li><i class="fas fa-check-circle"></i> 探索工作偏好</li>
+                                <li><i class="fas fa-check-circle"></i> 生成职业方向建议</li>
+                                <li><i class="fas fa-check-circle"></i> 获得个性化行动计划</li>
+                            </ul>
+                            <p>整个过程大约需要<strong>3-5分钟</strong>，请按照顺序完成每一步。</p>
+                        </div>
+                        <div class="welcome-stats">
+                            <div class="stat-item">
+                                <div class="stat-number">7</div>
+                                <div class="stat-label">个步骤</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">5</div>
+                                <div class="stat-label">分钟内完成</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number"><i class="fas fa-lock"></i></div>
+                                <div class="stat-label">顺序完成</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="primary-btn start-btn" id="startBtn">
+                        <i class="fas fa-play-circle"></i> 开始探索
+                    </button>
+                </div>
+            </section>
+
+            <!-- 步骤2: 硬约束澄清 -->
+            <section id="constraints-step" class="step" data-step="1">
+                <div class="info-card">
+                    <h2><i class="fas fa-sliders-h"></i> 步骤1: 硬约束澄清</h2>
+                    <p class="step-description">明确你在职业选择中不可妥协的条件</p>
+                    
+                    <div class="form-group">
+                        <label for="timeConstraintInput" class="form-label">
+                            <i class="fas fa-clock"></i> 时间投入
+                        </label>
+                        <select id="timeConstraintInput" class="form-input" required>
+                            <option value="" disabled selected>请选择每周可投入时间</option>
+                            <option value="20">20小时以下（兼职）</option>
+                            <option value="40">40小时（标准全职）</option>
+                            <option value="50">50-60小时（高强度）</option>
+                            <option value="60">60小时以上（创业/投行）</option>
+                        </select>
+                        <div class="form-hint">考虑工作与生活的平衡需求</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="locationConstraintInput" class="form-label">
+                            <i class="fas fa-map-marker-alt"></i> 工作地点偏好
+                        </label>
+                        <select id="locationConstraintInput" class="form-input" required>
+                            <option value="" disabled selected>请选择工作地点偏好</option>
+                            <option value="beijing">一线城市（北京/上海/深圳）</option>
+                            <option value="new-tier">新一线城市（杭州/成都等）</option>
+                            <option value="hometown">家乡或附近城市</option>
+                            <option value="remote">远程办公</option>
+                            <option value="flexible">地点灵活</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="financialConstraintInput" class="form-label">
+                            <i class="fas fa-money-bill-wave"></i> 期望起薪
+                        </label>
+                        <select id="financialConstraintInput" class="form-input" required>
+                            <option value="" disabled selected>请选择期望月薪范围</option>
+                            <option value="5000">5000-8000元</option>
+                            <option value="8000">8000-12000元</option>
+                            <option value="12000">12000-18000元</option>
+                            <option value="18000">18000元以上</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 步骤3: 优势领域选择 -->
+            <section id="strengths-step" class="step" data-step="2">
+                <div class="info-card">
+                    <h2><i class="fas fa-star"></i> 步骤2: 优势领域选择</h2>
+                    <p class="step-description">选择你最擅长的技能领域（最多选择3个）</p>
+                    
+                    <div class="skills-section">
+                        <div class="checkbox-grid" id="skillsInput">
+                            <label class="checkbox-item">
+                                <input type="checkbox" value="creative">
+                                <span>创意与设计</span>
+                                <p class="skill-desc">设计、写作、策划、艺术创作</p>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" value="analytical">
+                                <span>分析与研究</span>
+                                <p class="skill-desc">数据分析、市场研究、问题解决</p>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" value="technical">
+                                <span>技术与工程</span>
+                                <p class="skill-desc">编程、系统开发、技术实施</p>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" value="communication">
+                                <span>沟通与表达</span>
+                                <p class="skill-desc">演讲、写作、团队沟通、客户交流</p>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" value="leadership">
+                                <span>领导与管理</span>
+                                <p class="skill-desc">团队管理、项目协调、决策制定</p>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" value="organizational">
+                                <span>组织与执行</span>
+                                <p class="skill-desc">计划制定、流程优化、任务执行</p>
+                            </label>
+                        </div>
+                        <div class="selection-counter">
+                            已选择: <span id="skillsCount">0</span>/3
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+          <!-- 步骤4: 工作偏好探索 -->
+<section id="preferences-step" class="step" data-step="3">
+    <div class="info-card">
+        <h2><i class="fas fa-heart"></i> 步骤3: 工作偏好探索</h2>
+        <p class="step-description">了解你对工作环境和价值观的偏好</p>
+        
+        <!-- 环境偏好部分 -->
+        <div class="preference-section">
+            <h3><i class="fas fa-users"></i> 工作环境偏好（可多选）</h3>
+            <div class="checkbox-grid" id="environmentInput">
+                <label class="checkbox-item">
+                    <input type="checkbox" value="team">
+                    <span>团队协作</span>
+                    <p class="pref-desc">喜欢与团队一起工作，共同完成任务</p>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox" value="independent">
+                    <span>独立工作</span>
+                    <p class="pref-desc">喜欢自主安排工作，独立完成任务</p>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox" value="dynamic">
+                    <span>动态变化</span>
+                    <p class="pref-desc">喜欢快节奏、充满变化的工作环境</p>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox" value="stable">
+                    <span>稳定规律</span>
+                    <p class="pref-desc">喜欢有规律、可预测的工作节奏</p>
+                </label>
+            </div>
+        </div>
+        
+        <!-- 价值观选择部分（已修改为3个排序） -->
+        <div class="preference-section">
+            <h3><i class="fas fa-heart"></i> 价值观选择（选择最重要的3个）</h3>
+            <p class="step-description">请选择3个最重要的价值观，并按重要性从高到低排序</p>
+            
+            <div class="values-sorting">
+                <!-- 第一重要 -->
+                <div class="value-rank-group">
+                    <h4><i class="fas fa-trophy"></i> 第一重要</h4>
+                    <select class="form-input value-selector" id="value1" data-rank="1">
+                        <option value="" disabled selected>选择第一重要的价值观</option>
+                        <option value="growth">成长发展</option>
+                        <option value="balance">工作生活平衡</option>
+                        <option value="impact">社会影响</option>
+                        <option value="income">收入报酬</option>
+                        <option value="autonomy">自主权</option>
+                        <option value="stability">稳定性</option>
+                    </select>
+                </div>
+                
+                <!-- 第二重要 -->
+                <div class="value-rank-group">
+                    <h4><i class="fas fa-medal"></i> 第二重要</h4>
+                    <select class="form-input value-selector" id="value2" data-rank="2">
+                        <option value="" disabled selected>选择第二重要的价值观</option>
+                        <option value="growth">成长发展</option>
+                        <option value="balance">工作生活平衡</option>
+                        <option value="impact">社会影响</option>
+                        <option value="income">收入报酬</option>
+                        <option value="autonomy">自主权</option>
+                        <option value="stability">稳定性</option>
+                    </select>
+                </div>
+                
+                <!-- 第三重要 -->
+                <div class="value-rank-group">
+                    <h4><i class="fas fa-award"></i> 第三重要</h4>
+                    <select class="form-input value-selector" id="value3" data-rank="3">
+                        <option value="" disabled selected>选择第三重要的价值观</option>
+                        <option value="growth">成长发展</option>
+                        <option value="balance">工作生活平衡</option>
+                        <option value="impact">社会影响</option>
+                        <option value="income">收入报酬</option>
+                        <option value="autonomy">自主权</option>
+                        <option value="stability">稳定性</option>
+                    </select>
+                </div>
+                
+                <div class="selection-counter">
+                    已选择: <span id="valuesCount">0</span>/3
+                </div>
+                
+                <div class="form-hint">
+                    <i class="fas fa-info-circle"></i> 每个价值观只能选择一次，请确保三个选择都不相同
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 步骤5: 职业方向生成 -->
+<section id="direction-step" class="step" data-step="4">
+    <div class="info-card">
+        <h2><i class="fas fa-bullseye"></i> 步骤4: 职业方向生成</h2>
+        <p class="step-description">选择你感兴趣的行业和职能方向</p>
+             
+        <!-- 行业和职能选择器（已细化为多选） -->
+        <div class="matrix-selectors">
+            <div class="selector-group">
+                <h3><i class="fas fa-industry"></i> 感兴趣的行业（选择1-2个）</h3>
+                <div class="checkbox-grid" id="industrySelector">
+                    <label class="checkbox-item">
+                        <input type="checkbox" value="tech-internet">
+                        <span>科技互联网</span>
+                        <p class="skill-desc">软件开发、互联网产品、人工智能、大数据</p>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" value="finance">
+                        <span>金融投资</span>
+                        <p class="skill-desc">银行、证券、保险、投资、风险管理</p>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" value="consulting">
+                        <span>咨询专业服务</span>
+                        <p class="skill-desc">管理咨询、战略咨询、专业服务</p>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" value="education">
+                        <span>教育培训</span>
+                        <p class="skill-desc">在线教育、职业培训、教育科技</p>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" value="healthcare">
+                        <span>医疗健康</span>
+                        <p class="skill-desc">医疗科技、生物医药、健康管理</p>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" value="creative-media">
+                        <span>创意媒体</span>
+                        <p class="skill-desc">广告、设计、影视、游戏、内容创作</p>
+                    </label>
+                </div>
+            </div>
+
+            <div class="selector-group">
+                <h3><i class="fas fa-briefcase"></i> 感兴趣的职能（选择1-2个）</h3>
+                <div class="checkbox-grid" id="functionSelector">
+                    <label class="checkbox-item">
+                        <input type="checkbox" value="product-management">
+                        <span>产品管理</span>
+                        <p class="skill-desc">产品规划、需求分析、项目管理</p>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" value="tech-development">
+                        <span>技术研发</span>
+                        <p class="skill-desc">软件开发、系统架构、技术实施</p>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" value="data-analysis">
+                        <span>数据分析</span>
+                        <p class="skill-desc">数据挖掘、商业分析、数据可视化</p>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" value="marketing">
+                        <span>市场营销</span>
+                        <p class="skill-desc">品牌推广、市场策划、数字营销</p>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" value="sales-business">
+                        <span>销售业务</span>
+                        <p class="skill-desc">客户开发、业务拓展、销售管理</p>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" value="operations">
+                        <span>运营管理</span>
+                        <p class="skill-desc">流程优化、项目管理、团队协调</p>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="selection-counter">
+                行业已选: <span id="industryCount">0</span>/2 &nbsp;&nbsp; 
+                职能已选: <span id="functionCount">0</span>/2
+            </div>
+        </div>
+        
+        <!-- 计算状态显示 -->
+        <div class="calculation-status" id="calculationStatus" style="display: none;">
+            <div class="loading-spinner"></div>
+            <p id="calculationText">正在分析你的选择...</p>
+        </div>
+    </div>
+</section>
+
+            <!-- 步骤6: 方向匹配度评估 -->
+            <section id="evaluation-step" class="step" data-step="5">
+                <div class="info-card">
+                    <h2><i class="fas fa-chart-line"></i> 步骤5: 方向匹配度评估</h2>
+                    <p class="step-description">评估职业方向与你的匹配度</p>
+            
+                    <div id="evaluationResults" class="evaluation-results">
+                        <!-- 评估结果将通过JavaScript动态生成 -->
+                    </div>
+
+                    <div class="evaluation-summary">
+                        <h4><i class="fas fa-trophy"></i> 匹配度说明</h4>
+                        <div class="match-legend">
+                            <div class="legend-item high-match">
+                                <span class="legend-color"></span>
+                                <span class="legend-text">高匹配度 (80-100%)</span>
+                            </div>
+                            <div class="legend-item medium-match">
+                                <span class="legend-color"></span>
+                                <span class="legend-text">中匹配度 (60-79%)</span>
+                            </div>
+                            <div class="legend-item low-match">
+                                <span class="legend-color"></span>
+                                <span class="legend-text">低匹配度 (低于60%)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 步骤7: 结果展示 -->
+            <section id="result-step" class="step" data-step="6">
+                <div class="info-card">
+                    <h2><i class="fas fa-trophy"></i> 步骤6: 个性化职业建议</h2>
+                    <p class="step-description">基于你的选择生成的个性化建议</p>
+                    
+                    <div class="result-content">
+                        <div class="result-summary">
+                            <h3><i class="fas fa-user-circle"></i> 你的职业画像</h3>
+                            <div id="profileSummary" class="profile-summary">
+                                <!-- 个人画像将通过JavaScript动态生成 -->
+                            </div>
+                        </div>
+                        
+                        <div class="recommendations">
+                            <h3><i class="fas fa-star"></i> 推荐职业方向</h3>
+                            <div id="recommendedDirections" class="recommendation-cards">
+                                <!-- 推荐方向将通过JavaScript动态生成 -->
+                            </div>
+                        </div>
+                        
+                        <div class="action-plan">
+                                                        <div id="actionSteps" class="action-steps-list">
+                                <!-- 行动计划将通过JavaScript动态生成 -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 导航按钮 -->
+        <footer class="navigation">
+            <div class="nav-buttons">
+                <button class="secondary-btn" id="prevBtn" disabled>
+                    <i class="fas fa-arrow-left"></i> 上一步
+                </button>
+                
+                <div class="step-indicator">
+                    步骤 <span id="currentStep">1</span>/7
+                </div>
+                
+                <button class="primary-btn" id="nextBtn">
+                    下一步 <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </footer>
+
+        <!-- 结果容器（初始隐藏） -->
+        <div class="result-container" id="resultContainer" style="display: none;">
+            <!-- 结果将通过JavaScript动态生成 -->
+        </div>
+    </div>
+
+    <!-- JavaScript文件 -->
+    <script src="script.js"></script>
+    
+    <script>
+        // 页面加载完成后显示内容
+        document.addEventListener('DOMContentLoaded', function() {
+            document.body.classList.add('loaded');
+        });
+    </script>
+
+    <!-- 修复积分系统 - 实现30-100分范围 -->
+    <script>
+        window.calculateMatchScore = function(industry, func, strengths, preferences, constraints) {
+            let score = 30; // 最低分：30分
+            
+            // 第1层：时间-行业匹配 (0-35分)
+            let timeScore = SCORING_RULES.timeIndustryMatch[industry]?.[constraints.time] || 0;
+            score += (timeScore / 95) * 35;
+            
+            // 第2层：地点调整 (±5分)
+            let locationScore = SCORING_RULES.locationAdjust[industry]?.[constraints.location] || 0;
+            score += (locationScore / 25) * 5;
+            
+            // 第3层：薪资调整 (±5分)
+            let salaryScore = SCORING_RULES.salaryAdjust[industry]?.[constraints.financial] || 0;
+            score += (salaryScore / 30) * 5;
+            
+            // 第4层：优势匹配 (0-20分，无默认值)
+            let strengthScore = 0;
+            if (Array.isArray(strengths) && strengths.length > 0) {
+                strengths.forEach(strength => {
+                    const combo = `${industry}:${func}`;
+                    const match = SCORING_RULES.strengthRelevance[strength]?.[combo] || 0; // 关键：没有默认值
+                    strengthScore += match;
+                });
+            }
+            score += Math.min(20, strengthScore);
+            
+            // 第5层：职业组合基础分 (0-10分)
+            const comboKey = `${industry}:${func}`;
+            const comboScore = SCORING_RULES.combinationScore[comboKey] || SCORING_RULES.combinationScore['default'] || 0;
+            score += Math.min(10, comboScore / 2.8);
+            
+            // 第6层：工作环境匹配 (±3分，平均值)
+            if (preferences.environment && Array.isArray(preferences.environment) && preferences.environment.length > 0) {
+                let envTotal = 0;
+                preferences.environment.forEach(env => {
+                    const match = SCORING_RULES.environmentMatch[env]?.[industry] || 0;
+                    envTotal += match;
+                });
+                score += Math.min(3, Math.max(-3, envTotal / preferences.environment.length / 10));
+            }
+            
+            // 第7层：价值观匹配 (±3分，平均值)
+            if (preferences.values && Array.isArray(preferences.values) && preferences.values.length > 0) {
+                let valueTotal = 0;
+                preferences.values.forEach(value => {
+                    const match = SCORING_RULES.valueMatch[value]?.[industry] || 0;
+                    valueTotal += match;
+                });
+                score += Math.min(3, Math.max(-3, valueTotal / preferences.values.length / 10));
+            }
+            
+            // 第8层：微小随机化 (±1分)
+            score += Math.random() * 2 - 1;
+            
+            // 确保分数在30-100范围内
+            return Math.max(30, Math.min(100, Math.round(score)));
+        };
+    </script>
+
+</body>
+</html>
