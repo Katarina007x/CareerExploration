@@ -1270,6 +1270,43 @@ body {
         font-size: var(--font-size-base);
     }
     
+    .welcome-content {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-lg);
+    }
+    
+    .welcome-card {
+        padding: var(--spacing-lg);
+    }
+    
+    .welcome-text p {
+        font-size: var(--font-size-base);
+        margin-bottom: var(--spacing-sm);
+    }
+    
+    .welcome-text ul {
+        margin: var(--spacing-md) 0;
+    }
+    
+    .welcome-text li {
+        font-size: var(--font-size-sm);
+        margin-bottom: var(--spacing-xs);
+    }
+    
+    .welcome-stats {
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--spacing-md);
+        padding: var(--spacing-md);
+    }
+    
+    .stat-number {
+        font-size: var(--font-size-2xl);
+    }
+    
+    .stat-label {
+        font-size: var(--font-size-xs);
+    }
+    
     .info-card {
         padding: var(--spacing-lg);
     }
@@ -1324,17 +1361,41 @@ body {
     }
     
     .welcome-card {
-        padding: var(--spacing-lg);
-    }
-    
-    .welcome-stats {
-        grid-template-columns: repeat(3, 1fr);
-        gap: var(--spacing-md);
         padding: var(--spacing-md);
     }
     
+    .welcome-text p {
+        font-size: var(--font-size-sm);
+        margin-bottom: var(--spacing-sm);
+    }
+    
+    .welcome-text li {
+        font-size: var(--font-size-xs);
+        margin-bottom: var(--spacing-xs);
+    }
+    
+    .welcome-stats {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-sm);
+        padding: var(--spacing-md);
+    }
+    
+    .stat-item {
+        padding: var(--spacing-sm) 0;
+        border-bottom: 1px solid var(--color-border);
+    }
+    
+    .stat-item:last-child {
+        border-bottom: none;
+    }
+    
     .stat-number {
-        font-size: var(--font-size-2xl);
+        font-size: var(--font-size-xl);
+    }
+    
+    .stat-label {
+        font-size: var(--font-size-xs);
+        margin-top: var(--spacing-xs);
     }
     
     .primary-btn, .secondary-btn {
